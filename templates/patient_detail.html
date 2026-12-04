@@ -83,13 +83,10 @@
                                 <i class="bi bi-file-earmark-pdf text-danger" style="font-size: 4rem;"></i>
                             </a>
                         {% else %}
-                            <a href="{{ url_for('static', filename='uploads/' + img.filename) }}" class="image-link">
-                                <img src="{{ url_for('static', filename='uploads/' + img.filename) }}"
-                                     class="card-img-top img-fluid"
-                                     loading="lazy"
-                                     style="height: 150px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;"
-                                     alt="{{ img.description or 'Снимок' }}">
-                            </a>
+                            <img src="{{ url_for('static', filename='uploads/' + img.filename) }}"
+                                class="card-img-top img-fluid image-link"
+                                style="height: 150px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;"
+                                alt="{{ img.description or 'Снимок' }}">
                         {% endif %}
 
                         <div class="card-body p-2">
@@ -141,6 +138,10 @@
             new Viewer(galleryContainer, {
                 navbar: false,
                 title: false,
+                // Явно указываем, откуда брать картинку для просмотра
+                url(image) {
+                    return image.src;
+                },
                 toolbar: {
                     zoomIn: 1,
                     zoomOut: 1,
@@ -150,7 +151,7 @@
                     rotateRight: 1
                 },
                 filter(image) {
-                    return !image.src.toLowerCase().endsWith('.pdf');
+                    return !image.src.toLowerCase().includes('.pdf');
                 }
             });
         }
