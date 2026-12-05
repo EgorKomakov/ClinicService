@@ -73,7 +73,7 @@
 
 *   **Архитектура:** Клиент-серверная (Client-Server).
 *   **Паттерн:** MVC (Model-View-Controller), Модульный монолит (Modular Monolith).
-*   **Методология разработки:** Итеративная (Iterative Development), TDD (Test-Driven Development).
+*   **Методология разработки:** Итеративная (Iterative Development), TLD (Test-Last Development).
 *   **Тестирование:** Риск-ориентированное, интеграционное и модульное (Smoke + Unit + Integration).
 
 ---
